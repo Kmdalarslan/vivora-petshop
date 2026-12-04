@@ -1,5 +1,20 @@
 # Bead Story – logo dosyaları
 
+**Ana marka etiketi: plaka** (iki yanı delikli dikdörtgen plaka, takıya dizilir).
+
+| Plaka dosyası | Ne için |
+|---|---|
+| plaka.svg | Üretim – yazı plakadan oyulmuş/kesilmiş (lazer kesim), 25×10 mm |
+| plaka-20x8mm.svg | Aynısı, 20×8 mm (ince bileklikler) |
+| plaka-30x12mm.svg | Aynısı, 30×12 mm (kolye) |
+| plaka-kabartma.svg | Damga/döküm – çerçeve ve yazı kabartma |
+| plaka-renkli.svg / plaka-petrol.svg | Dijital: site, Instagram, sticker, paket |
+
+Üreticiye: "Yazı kesilerek boşaltılsın (cut-out), delikler 2 mm (25 mm plakada), malzeme paslanmaz çelik/pirinç" deyin.
+Dosyalar gerçek mm ölçüsündedir; çizgiler birleştirilmiştir, font gerekmez.
+
+## Diğer dosyalar
+
 İşaret: iki boncuktan oluşan "B" harfi (boncuk delikleri dahil).
 Tüm dosyalar tek renk, düz çizgi (path) – yazılar da çizgiye çevrildi; font gerekmez.
 Üreticiye SVG dosyasını gönderin (lazer kesim, kazıma, döküm, damga için uygundur).
