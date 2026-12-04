@@ -10,4 +10,4 @@ Tek dosyalık statik site (`index.html`), ücretsiz barındırılabilir.
 - **Netlify Drop:** https://app.netlify.com/drop adresine `beadstory` klasörünü sürükleyin.
 - **GitHub Pages:** dosyaları ayrı bir repoya koyup Settings → Pages → Deploy from branch.
 
-`logo.svg` logonun ayrı dosyasıdır (Instagram profil, kartvizit vb. için).
+`logo.svg`: yazılı logo. `mark.svg`: yuvarlak simge (Instagram profil fotoğrafı, favicon, etiket).
