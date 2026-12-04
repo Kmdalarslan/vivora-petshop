@@ -4,10 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bead Story Atölye</title>
-<meta name="description" content="Bead Story: el yapımı boncuk kolye, bileklik, küpe ve anahtarlıklar. Kişiye özel tasarım, WhatsApp ile kolay sipariş.">
+<meta name="author" content="Hava Dalarslan">
+<meta name="description" content="Bead Story (Hava Dalarslan): el yapımı boncuk kolye, bileklik, küpe ve anahtarlıklar. Kişiye özel tasarım, WhatsApp ile kolay sipariş.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2250%22%20fill%3D%22%23e2553b%22/%3E%3Cpath%20d%3D%22M43.8%2C27.68H51.24V72.32H43.8zM45.66%2C42.56H54.96V54.96H45.66zM45.04%2C38.22a10.54%2C10.54%200%201%201%2021.08%2C0a10.54%2C10.54%200%201%201%20-21.08%2C0zM44.42%2C59.92a12.4%2C12.4%200%201%201%2024.8%2C0a12.4%2C12.4%200%201%201%20-24.8%2C0zM52.852%2C38.22a3.348%2C3.348%200%201%200%206.696%2C0a3.348%2C3.348%200%201%200%20-6.696%2C0zM53.596%2C59.92a3.844%2C3.844%200%201%200%207.688%2C0a3.844%2C3.844%200%201%200%20-7.688%2C0z%22%20fill%3D%22%23fff8f1%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;700&family=Caveat:wght@700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: sıcak, samimi, el emeği; bir atölye vitrini gibi.
    IDEA: ipe dizilmiş boncuk dizisi; sayfa bir kolye gibi akar, bölümleri ip bağlar.
@@ -97,6 +98,10 @@ input,select,textarea{font:16px Nunito,sans-serif;padding:12px 14px;border-radiu
 .agrid svg{width:100%;height:auto}
 .about p{color:#d9e9ec}
 @media(max-width:820px){.agrid{grid-template-columns:1fr}}
+.sign{margin:6px 0 22px;display:grid;gap:2px}
+.sig{font:700 clamp(40px,5vw,54px)/1 Caveat,cursive;color:var(--saf);transform:rotate(-3deg);transform-origin:left;display:inline-block}
+.sign small{color:#b9d3d8;font-size:14px}
+.made{font:700 22px Caveat,cursive;color:#fff8f1}
 /* faq */
 details{border-bottom:1px solid var(--line);padding:6px 0}
 summary{cursor:pointer;font-weight:700;font-size:17px;padding:12px 0;min-height:44px;list-style-position:outside}
@@ -225,6 +230,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <h2>Küçük bir masadan doğan atölye</h2>
     <p>Bead Story, evdeki çalışma masasında sevdiklerime hediye olarak başlayan bir uğraş. Bugün her siparişi yine aynı özenle, tek tek seçilen boncuklarla diziyorum.</p>
     <p>Dayanıklı misina ve paslanmaz kilitler kullanıyorum; her takı göndermeden önce kontrol edilir ve kendi kesesinde paketlenir.</p>
+    <div class="sign"><span class="sig">Hava Dalarslan</span><small>Bead Story'nin kurucusu · her takıyı kendi elleriyle dizer</small></div>
     <a class="btn bw" href="#iletisim">Bana ulaşın</a>
   </div>
 </div></section>
@@ -252,7 +258,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 </div></section>
 
 <footer><div class="wrap">
-  <span>© <span id="yr"></span> Bead Story Atölye · El yapımı boncuk takılar</span>
+  <span>© <span id="yr"></span> Bead Story Atölye · <span class="made">Hava Dalarslan</span> tarafından elde yapılır</span>
   <a href="#top">Başa dön ↑</a>
 </div></footer>
 
