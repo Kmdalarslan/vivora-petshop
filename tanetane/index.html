@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Boncukça Atölye</title>
-<meta name="description" content="Boncukça: el yapımı boncuk kolye, bileklik, küpe ve anahtarlıklar. Kişiye özel tasarım, WhatsApp ile kolay sipariş.">
+<title>Tane Tane Atölye</title>
+<meta name="description" content="Tane Tane: el yapımı boncuk kolye, bileklik, küpe ve anahtarlıklar. Kişiye özel tasarım, WhatsApp ile kolay sipariş.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='%23e2553b'/%3E%3Ccircle cx='32' cy='32' r='9' fill='%23fff8f1'/%3E%3Ccircle cx='24' cy='22' r='5' fill='%23ffffff' opacity='.5'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
@@ -129,9 +129,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <body>
 
 <nav aria-label="Ana menü"><div class="wrap">
-  <a class="logo" href="#top" aria-label="Boncukça ana sayfa">
+  <a class="logo" href="#top" aria-label="Tane Tane ana sayfa">
     <svg width="46" height="46" viewBox="0 0 64 64" aria-hidden="true"><use href="#logomark"/></svg>
-    <span><b>Boncukça</b><small>el yapımı takı atölyesi</small></span>
+    <span><b>Tane Tane</b><small>el yapımı takı atölyesi</small></span>
   </a>
   <ul>
     <li><a href="#urunler">Ürünler</a></li>
@@ -160,7 +160,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <header class="band hero" id="top"><div class="wrap">
   <div>
     <h1>Her boncukta bir hikâye, her takıda biraz sen</h1>
-    <p>Boncukça; cam, doğal taş ve ahşap boncuklarla tek tek elde dizilen kolye, bileklik, küpe ve anahtarlıklar hazırlıyor. Renginizi seçin, adınızı yazdırın, biz dizelim.</p>
+    <p>Tane Tane; cam, doğal taş ve ahşap boncuklarla tek tek elde dizilen kolye, bileklik, küpe ve anahtarlıklar hazırlıyor. Renginizi seçin, adınızı yazdırın, biz dizelim.</p>
     <div class="acts">
       <a class="btn bw" href="#urunler">Koleksiyonu gör</a>
       <a class="btn b2" href="#ozel">Kendi tasarımını yap</a>
@@ -230,7 +230,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <svg id="aboutSvg" viewBox="0 0 480 360" role="img" aria-label="Atölye masasında boncuk kaseleri ve ip makarası"></svg>
   <div>
     <h2>Küçük bir masadan doğan atölye</h2>
-    <p>Boncukça, evdeki çalışma masasında sevdiklerime hediye olarak başlayan bir uğraş. Bugün her siparişi yine aynı özenle, tek tek seçilen boncuklarla diziyorum.</p>
+    <p>Tane Tane, evdeki çalışma masasında sevdiklerime hediye olarak başlayan bir uğraş. Bugün her siparişi yine aynı özenle, tek tek seçilen boncuklarla diziyorum.</p>
     <p>Dayanıklı misina ve paslanmaz kilitler kullanıyorum; her takı göndermeden önce kontrol edilir ve kendi kesesinde paketlenir.</p>
     <a class="btn bw" href="#iletisim">Bana ulaşın</a>
   </div>
@@ -259,7 +259,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 </div></section>
 
 <footer><div class="wrap">
-  <span>© <span id="yr"></span> Boncukça Atölye · El yapımı boncuk takılar</span>
+  <span>© <span id="yr"></span> Tane Tane Atölye · El yapımı boncuk takılar</span>
   <a href="#top">Başa dön ↑</a>
 </div></footer>
 
@@ -281,8 +281,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 /* ==== AYARLAR: kendi bilgilerinizi buraya yazın ==== */
 const CFG = {
   whatsapp: "905000000000",          // başında 90 ile, boşluksuz
-  instagram: "boncukca.atolye",
-  email: "merhaba@boncukca.com"
+  instagram: "tanetane.atolye",
+  email: "merhaba@tanetane.com"
 };
 
 const COL = {mercan:"#e2553b",safran:"#f2b632",petrol:"#0f4c5c",pembe:"#e98fa3",mint:"#7cc6c0",lila:"#a58bd1",lacivert:"#24366b",beyaz:"#f4efe6",siyah:"#2a2a2a",altin:"#d6a23a"};
@@ -373,8 +373,8 @@ $("grid").addEventListener("click",e=>{const b=e.target.closest(".add");if(!b)re
 
 /* sepet */
 let cart=[];
-try{cart=JSON.parse(localStorage.getItem("boncukca-cart")||"[]")}catch(e){cart=[]}
-const save=()=>{try{localStorage.setItem("boncukca-cart",JSON.stringify(cart))}catch(e){}};
+try{cart=JSON.parse(localStorage.getItem("tanetane-cart")||"[]")}catch(e){cart=[]}
+const save=()=>{try{localStorage.setItem("tanetane-cart",JSON.stringify(cart))}catch(e){}};
 function addCart(it){const f=cart.find(x=>x.key===it.key);f?f.q++:cart.push({...it,q:1});save();renderCart();toast(it.name+" sepete eklendi")}
 function renderCart(){
   $("cnt").textContent=cart.reduce((a,b)=>a+b.q,0);
@@ -386,8 +386,8 @@ function renderCart(){
 $("items").addEventListener("click",e=>{const b=e.target.closest("button[data-i]");if(!b)return;const it=cart[b.dataset.i];it.q+=+b.dataset.d;if(it.q<1)cart.splice(b.dataset.i,1);save();renderCart()});
 function updateOrder(){
   const lines=cart.map(it=>`• ${it.name} x${it.q} – ${tl(it.price*it.q)}${it.extra?" ("+it.extra+")":""}`);
-  const msg=`Merhaba Boncukça! Sipariş vermek istiyorum:\n${lines.join("\n")}\nToplam: ${$("total").textContent}${$("oName").value?"\nAd: "+$("oName").value:""}`;
-  $("orderBtn").href=`https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent(cart.length?msg:"Merhaba Boncukça! Bilgi almak istiyorum.")}`;
+  const msg=`Merhaba Tane Tane! Sipariş vermek istiyorum:\n${lines.join("\n")}\nToplam: ${$("total").textContent}${$("oName").value?"\nAd: "+$("oName").value:""}`;
+  $("orderBtn").href=`https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent(cart.length?msg:"Merhaba Tane Tane! Bilgi almak istiyorum.")}`;
 }
 $("oName").addEventListener("input",updateOrder);
 const dr=$("drawer"),sh=$("shade");
