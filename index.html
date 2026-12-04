@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bead Story Atölye</title>
+<meta name="description" content="Bead Story: el yapımı boncuk kolye, bileklik, küpe ve anahtarlıklar. Kişiye özel tasarım, WhatsApp ile kolay sipariş.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2250%22%20fill%3D%22%23e2553b%22/%3E%3Cpath%20d%3D%22M43.8%2C27.68H51.24V72.32H43.8zM45.66%2C42.56H54.96V54.96H45.66zM45.04%2C38.22a10.54%2C10.54%200%201%201%2021.08%2C0a10.54%2C10.54%200%201%201%20-21.08%2C0zM44.42%2C59.92a12.4%2C12.4%200%201%201%2024.8%2C0a12.4%2C12.4%200%201%201%20-24.8%2C0zM52.852%2C38.22a3.348%2C3.348%200%201%200%206.696%2C0a3.348%2C3.348%200%201%200%20-6.696%2C0zM53.596%2C59.92a3.844%2C3.844%200%201%200%207.688%2C0a3.844%2C3.844%200%201%200%20-7.688%2C0z%22%20fill%3D%22%23fff8f1%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sıcak, samimi, el emeği; bir atölye vitrini gibi.
+   IDEA: ipe dizilmiş boncuk dizisi; sayfa bir kolye gibi akar, bölümleri ip bağlar.
+   PICTURE: girişte sahneye sarkan büyük, parlak boncuklu kolye; ürünler SVG ile çizilmiş takılar.
+   COLOUR and TYPE: mercan kırmızısı alan, koyu petrol desteği, safran vurgu; Baloo 2 yuvarlak başlıklar + Nunito.
+   LAYOUT: tam genişlik bantlar, 1240px içerik, telefonda tek sütun; sepet sağdan açılan çekmece. */
+:root{color-scheme:light dark;
+--bg:light-dark(#fff8f1,#0b2530);--ink:light-dark(#1d2a30,#f6efe6);--mute:light-dark(#5b6870,#b7c4c8);
+--coral:#e2553b;--teal:light-dark(#0f4c5c,#0f4c5c);--saf:#f2b632;--card:light-dark(#ffffff,#123441);--line:light-dark(#efe2d4,#1f4a58)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(38px,6vw,64px);font-weight:800}h2{font-size:clamp(30px,4vw,44px);font-weight:800}h3{font-size:21px;font-weight:600}
+p{margin:0 0 1em;max-width:62ch}a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;border:0;font:700 16px Nunito,sans-serif;cursor:pointer;text-decoration:none}
+.btn:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--saf);outline-offset:2px}
+.b1{background:var(--ink);color:var(--bg)}.b2{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.bw{background:#fff8f1;color:#0f4c5c}
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:18px;padding:10px max(5vw,16px);flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
+.logo b{font:800 26px "Baloo 2",sans-serif;letter-spacing:-.5px}.bo{display:inline-block;width:.5em;height:.5em;border-radius:50%;margin:0 .03em;background:radial-gradient(circle at 35% 30%,#fff 0 14%,#0f4c5c 46%);vertical-align:.02em}
+.logo small{display:block;font-size:13px;color:var(--mute)}
+nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+nav ul a{display:block;padding:10px 12px;border-radius:10px;text-decoration:none;font-weight:600}
+nav ul a:hover{background:var(--line)}
+.cartbtn{position:relative;background:var(--coral);color:#fff}
+.cartbtn i{font-style:normal;background:#fff;color:var(--coral);border-radius:99px;min-width:24px;height:24px;display:inline-grid;place-items:center;font-size:13px}
+@media(max-width:760px){nav ul{order:3;width:100%;overflow-x:auto;flex-wrap:nowrap}nav ul a{white-space:nowrap}}
+/* hero */
+.hero{background:var(--coral);color:#fff8f1;padding-bottom:0;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:24px;align-items:center}
+.hero p{font-size:18.5px;color:#fff1e6}
+.hero .acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.facts{display:flex;gap:26px;flex-wrap:wrap;margin:30px 0 40px;padding:0;list-style:none}
+.facts b{display:block;font:800 26px "Baloo 2",sans-serif}.facts li{font-size:14px;color:#ffe6d9}
+.scene{position:relative;aspect-ratio:1.1;align-self:end}.scene svg{width:100%;height:100%;display:block}
+.sway{transform-origin:50% 0;animation:sway 6s ease-in-out infinite}
+@keyframes sway{50%{transform:rotate(1.6deg)}}
+@media(prefers-reduced-motion:reduce){.sway{animation:none}html{scroll-behavior:auto}}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}.scene{max-width:520px;width:100%;margin:0 auto}}
+/* strip */
+.strip{background:var(--teal);color:#fff8f1;padding:18px max(5vw,16px)}
+.strip .wrap{display:flex;gap:14px 36px;flex-wrap:wrap;justify-content:space-between;font-weight:700}
+.strip span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--saf);margin-right:10px;vertical-align:-1px}
+/* products */
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:700 15px Nunito,sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.card .pic{aspect-ratio:1.15;display:grid;place-items:center}.card .pic svg{width:86%;height:86%}
+.card .bd{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card .bd p{font-size:14.5px;color:var(--mute);margin:0}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:auto;padding-top:10px}
+.price{font:800 22px "Baloo 2",sans-serif;white-space:nowrap}
+.add{min-height:44px;padding:0 16px;border-radius:999px;border:0;background:var(--coral);color:#fff;font:700 15px Nunito,sans-serif;cursor:pointer}
+.tag{font-size:13px;font-weight:700;color:var(--coral)}
+.note{font-size:13px;color:var(--mute);margin-top:14px}
+/* steps */
+.steps{background:var(--saf);color:#2a2110}
+.sgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:24px;position:relative}
+.step{background:#fff8ea;border-radius:20px;padding:22px}
+.step .dot{width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 12%,var(--c) 40%);margin-bottom:12px;box-shadow:0 4px 0 rgba(0,0,0,.12)}
+@media(max-width:900px){.sgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.sgrid{grid-template-columns:1fr}}
+/* custom */
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+@media(max-width:820px){.cgrid{grid-template-columns:1fr}}
+form{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(18px,3vw,30px);display:grid;gap:14px}
+label{font-weight:700;font-size:15px;display:grid;gap:6px}
+input,select,textarea{font:16px Nunito,sans-serif;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:46px;width:100%}
+.pal{display:flex;gap:10px;flex-wrap:wrap}
+.pal label{display:block;cursor:pointer}.pal input{position:absolute;opacity:0;width:1px;height:1px}
+.pal span{display:block;width:40px;height:40px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 10%,var(--c) 42%);box-shadow:0 0 0 2px var(--line)}
+.pal input:checked+span{box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--ink)}
+.pal input:focus-visible+span{outline:3px solid var(--saf);outline-offset:4px}
+.preview{border-radius:18px;background:var(--line);display:grid;place-items:center;aspect-ratio:2.4}.preview svg{width:92%;height:80%}
+/* about */
+.about{background:var(--teal);color:#fff8f1}
+.agrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.agrid svg{width:100%;height:auto}
+.about p{color:#d9e9ec}
+@media(max-width:820px){.agrid{grid-template-columns:1fr}}
+/* faq */
+details{border-bottom:1px solid var(--line);padding:6px 0}
+summary{cursor:pointer;font-weight:700;font-size:17px;padding:12px 0;min-height:44px;list-style-position:outside}
+details p{color:var(--mute)}
+.fgrid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:40px}@media(max-width:820px){.fgrid{grid-template-columns:1fr;gap:10px}}
+/* contact + footer */
+.contact{background:var(--coral);color:#fff8f1}
+.kgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
+.k{background:rgba(255,255,255,.12);border-radius:20px;padding:20px;text-decoration:none;display:block}
+.k b{display:block;font:800 20px "Baloo 2",sans-serif}.k span{overflow-wrap:anywhere}
+@media(max-width:760px){.kgrid{grid-template-columns:1fr}}
+footer{background:#0b2530;color:#b7c4c8;padding:28px max(5vw,16px);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+/* cart drawer */
+.drawer{position:fixed;inset:0 0 0 auto;width:min(420px,100%);background:var(--card);z-index:40;transform:translateX(100%);transition:transform .3s,visibility .3s;visibility:hidden;display:flex;flex-direction:column;box-shadow:-10px 0 40px rgba(0,0,0,.2)}
+.drawer.open{transform:none;visibility:visible}
+.shade{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:30;display:none}.shade.open{display:block}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px solid var(--line)}
+.x{width:44px;height:44px;border-radius:50%;border:0;background:var(--line);color:var(--ink);font-size:22px;cursor:pointer}
+.items{flex:1;overflow:auto;padding:10px 20px}
+.it{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.it svg{width:56px;height:56px}.it small{color:var(--mute);display:block}
+.qty{display:flex;align-items:center;gap:4px}.qty button{width:34px;height:34px;border-radius:50%;border:0;background:var(--line);color:var(--ink);font-size:18px;cursor:pointer}
+.df{padding:18px 20px;border-top:1px solid var(--line);display:grid;gap:12px}
+.tot{display:flex;justify-content:space-between;font:800 22px "Baloo 2",sans-serif}
+.empty{color:var(--mute);text-align:center;padding:40px 0}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,140%);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:999px;font-weight:700;z-index:50;transition:transform .25s,visibility .25s;visibility:hidden}
+.toast.on{transform:translate(-50%,0);visibility:visible}
+</style>
+</head>
+<body>
+
+<nav aria-label="Ana menü"><div class="wrap">
+  <a class="logo" href="#top" aria-label="Bead Story ana sayfa">
+    <svg width="120" height="48" viewBox="0 0 100 40" aria-hidden="true"><path d="M8.0 4.0H92.0C95.31370544433594 4.0 98.0 6.686291694641113 98.0 10.0V30.0C98.0 33.3137092590332 95.31370544433594 36.0 92.0 36.0H8.0C4.686291694641113 36.0 2.0 33.3137092590332 2.0 30.0V10.0C2.0 6.686291694641113 4.686291694641113 4.0 8.0 4.0ZM7.400000095367432 20.0C7.400000095367432 21.43593978881836 8.564059257507324 22.600000381469727 10.0 22.600000381469727C11.435940742492676 22.600000381469727 12.600000381469727 21.43593978881836 12.600000381469727 20.0C12.600000381469727 18.56406021118164 11.435940742492676 17.399999618530273 10.0 17.399999618530273C8.564059257507324 17.399999618530273 7.400000095367432 18.56406021118164 7.400000095367432 20.0ZM87.4000015258789 20.0C87.4000015258789 21.43593978881836 88.56405639648438 22.600000381469727 90.0 22.600000381469727C91.43594360351562 22.600000381469727 92.5999984741211 21.43593978881836 92.5999984741211 20.0C92.5999984741211 18.56406021118164 91.43594360351562 17.399999618530273 90.0 17.399999618530273C88.56405639648438 17.399999618530273 87.4000015258789 18.56406021118164 87.4000015258789 20.0Z" fill="#e2553b"/><path d="M68.89350128173828 21.155999183654785Q68.89350128173828 22.299999237060547 68.4370002746582 23.092000007629395Q67.98049926757812 23.884000778198242 67.19400024414062 24.291000366210938Q66.40750122070312 24.697999954223633 65.40650177001953 24.697999954223633Q64.40550231933594 24.697999954223633 63.619001388549805 24.291000366210938Q62.83250045776367 23.884000778198242 62.381500244140625 23.092000007629395Q61.93050003051758 22.299999237060547 61.93050003051758 21.155999183654785Q61.93050003051758 20.011999130249023 62.392499923706055 19.225499153137207Q62.85449981689453 18.43899917602539 63.64099884033203 18.031999588012695Q64.42749786376953 17.625 65.40649795532227 17.625Q66.385498046875 17.625 67.17749786376953 18.031999588012695Q67.96949768066406 18.43899917602539 68.43149948120117 19.225499153137207Q68.89350128173828 20.011999130249023 68.89350128173828 21.155999183654785ZM44.38349914550781 21.1560001373291Q44.38349914550781 22.33300018310547 43.921499252319336 23.11400032043457Q43.45949935913086 23.895000457763672 42.62899971008301 24.285500526428223Q41.798500061035156 24.676000595092773 40.6875 24.676000595092773Q40.313499450683594 24.676000595092773 39.757999420166016 24.621000289916992Q39.20249938964844 24.56599998474121 38.76250076293945 24.400999069213867Q38.157501220703125 24.170000076293945 38.157501220703125 23.597999572753906V18.461000442504883Q38.157501220703125 18.229999542236328 38.28950119018555 18.10349941253662Q38.42150115966797 17.976999282836914 38.63050079345703 17.899999618530273Q39.10350036621094 17.746000289916992 39.631500244140625 17.696499824523926Q40.15950012207031 17.64699935913086 40.57749938964844 17.64699935913086Q41.721500396728516 17.64699935913086 42.57399940490723 18.02649974822998Q43.42649841308594 18.4060001373291 43.904998779296875 19.18150043487549Q44.38349914550781 19.957000732421875 44.38349914550781 21.1560001373291ZM21.077245712280273 20.964874267578125Q21.699798583984375 21.173465728759766 22.018999099731445 21.562999725341797Q22.3435001373291 21.958999633789062 22.3435001373291 22.54199981689453Q22.3435001373291 23.6200008392334 21.529500007629395 24.148000717163086Q20.715499877929688 24.676000595092773 19.208499908447266 24.676000595092773Q18.95549964904785 24.676000595092773 18.60349941253662 24.654000282287598Q18.25149917602539 24.631999969482422 17.88849925994873 24.571499824523926Q17.52549934387207 24.51099967956543 17.228500366210938 24.400999069213867Q16.62350082397461 24.170000076293945 16.62350082397461 23.597999572753906V18.461000442504883Q16.62350082397461 18.229999542236328 16.75550079345703 18.10349941253662Q16.887500762939453 17.976999282836914 17.096500396728516 17.899999618530273Q17.470500946044922 17.76799964904785 18.03700065612793 17.707499504089355Q18.603500366210938 17.64699935913086 19.186500549316406 17.64699935913086Q20.583499908447266 17.64699935913086 21.347999572753906 18.125499725341797Q22.112499237060547 18.604000091552734 22.112499237060547 19.58300018310547Q22.112499237060547 20.132999420166016 21.777000427246094 20.50149917602539Q21.513582229614258 20.79082679748535 21.077245712280273 20.964874267578125ZM73.10318756103516 22.3439998626709H72.51850128173828V24.48900032043457Q72.39749908447266 24.52199935913086 72.14450073242188 24.554999351501465Q71.8915023803711 24.58799934387207 71.62750244140625 24.58799934387207Q71.05549621582031 24.58799934387207 70.82449722290039 24.384499549865723Q70.59349822998047 24.180999755859375 70.59349822998047 23.674999237060547V18.461000442504883Q70.59349822998047 18.229999542236328 70.72549819946289 18.10349941253662Q70.85749816894531 17.976999282836914 71.06649780273438 17.899999618530273Q71.44049835205078 17.76799964904785 71.93549728393555 17.707499504089355Q72.43049621582031 17.64699935913086 72.99150085449219 17.64699935913086Q74.5094985961914 17.64699935913086 75.27949905395508 18.290499687194824Q76.04949951171875 18.93400001525879 76.04949951171875 20.011999130249023Q76.04949951171875 20.683000564575195 75.66999816894531 21.211000442504883Q75.35446166992188 21.65000343322754 74.86402893066406 21.93311882019043Q74.97177124023438 22.073644638061523 75.08149719238281 22.211999893188477Q75.33450317382812 22.5310001373291 75.56000137329102 22.82800006866455Q75.7854995727539 23.125 75.97249984741211 23.378000259399414Q76.15950012207031 23.631000518798828 76.26950073242188 23.81800079345703Q76.15950012207031 24.191999435424805 75.86800003051758 24.401000022888184Q75.57649993896484 24.610000610351562 75.2135009765625 24.610000610351562Q74.7405014038086 24.610000610351562 74.49300003051758 24.401000022888184Q74.24549865722656 24.191999435424805 74.0364990234375 23.85099983215332L73.10318756103516 22.3439998626709ZM32.316001892089844 23.388999938964844Q32.26649856567383 23.597999572753906 32.21699905395508 23.78499984741211Q32.16749954223633 23.972000122070312 32.12349891662598 24.14799976348877Q32.079498291015625 24.323999404907227 32.035499572753906 24.48900032043457Q31.892499923706055 24.533000946044922 31.716500282287598 24.577000617980957Q31.54050064086914 24.621000289916992 31.298500061035156 24.621000289916992Q30.74850082397461 24.621000289916992 30.47350025177002 24.428500175476074Q30.19849967956543 24.236000061035156 30.19849967956543 23.895000457763672Q30.19849967956543 23.740999221801758 30.24250030517578 23.586999893188477Q30.286500930786133 23.433000564575195 30.34149932861328 23.224000930786133Q30.429500579833984 22.871999740600586 30.60550022125244 22.316499710083008Q30.7814998626709 21.76099967956543 30.996000289916992 21.11750030517578Q31.210500717163086 20.474000930786133 31.425000190734863 19.85800075531006Q31.63949966430664 19.242000579833984 31.815500259399414 18.752500534057617Q31.991500854492188 18.26300048828125 32.079498291015625 18.031999588012695Q32.26649856567383 17.922000885009766 32.651498794555664 17.82300090789795Q33.0364990234375 17.724000930786133 33.410499572753906 17.724000930786133Q33.96049880981445 17.724000930786133 34.38949966430664 17.88350009918213Q34.81850051879883 18.042999267578125 34.92850112915039 18.395000457763672Q35.12649917602539 18.95599937438965 35.351999282836914 19.70949935913086Q35.57749938964844 20.46299934387207 35.81399917602539 21.282499313354492Q36.050498962402344 22.101999282836914 36.27050018310547 22.8774995803833Q36.490501403808594 23.652999877929688 36.65549850463867 24.268999099731445Q36.52349853515625 24.41200065612793 36.259498596191406 24.511000633239746Q35.99549865722656 24.610000610351562 35.63249969482422 24.610000610351562Q35.09349822998047 24.610000610351562 34.884498596191406 24.428500175476074Q34.675498962402344 24.246999740600586 34.576499938964844 23.87299919128418L34.378841400146484 23.11400032043457H32.38694763183594Q32.34801483154297 23.253829956054688 32.316001892089844 23.388999938964844ZM25.055500030517578 24.533000946044922Q24.582500457763672 24.533000946044922 24.307499885559082 24.258000373840332Q24.032499313354492 23.982999801635742 24.032499313354492 23.510000228881836V18.85700035095215Q24.032499313354492 18.384000778198242 24.307499885559082 18.109000205993652Q24.582500457763672 17.833999633789062 25.055500030517578 17.833999633789062H28.68549919128418Q28.762500762939453 17.954999923706055 28.822999954223633 18.142000198364258Q28.883499145507812 18.32900047302246 28.883499145507812 18.559999465942383Q28.883499145507812 18.966999053955078 28.707499504089355 19.15399932861328Q28.5314998626709 19.340999603271484 28.223499298095703 19.340999603271484H25.90250015258789V20.36400032043457H28.377500534057617Q28.454500198364258 20.485000610351562 28.515000343322754 20.67199993133545Q28.57550048828125 20.858999252319336 28.57550048828125 21.09000015258789Q28.57550048828125 21.496999740600586 28.399499893188477 21.678500175476074Q28.223499298095703 21.860000610351562 27.91550064086914 21.860000610351562H25.90250015258789V23.014999389648438H28.72949981689453Q28.806499481201172 23.13599967956543 28.866999626159668 23.333999633789062Q28.927499771118164 23.531999588012695 28.927499771118164 23.76300048828125Q28.927499771118164 24.170000076293945 28.751500129699707 24.351500511169434Q28.57550048828125 24.533000946044922 28.267499923706055 24.533000946044922ZM50.929500579833984 23.13599967956543Q51.46849822998047 23.13599967956543 51.688499450683594 22.960000038146973Q51.90850067138672 22.784000396728516 51.90850067138672 22.564000129699707Q51.90850067138672 22.3439998626709 51.732500076293945 22.21749973297119Q51.55649948120117 22.090999603271484 51.23749923706055 21.981000900268555L50.7755012512207 21.82699966430664Q50.13750076293945 21.60700035095215 49.648000717163086 21.35949993133545Q49.15850067138672 21.11199951171875 48.883501052856445 20.715999603271484Q48.60850143432617 20.31999969482422 48.60850143432617 19.68199920654297Q48.60850143432617 18.746999740600586 49.32900047302246 18.185999870300293Q50.04949951171875 17.625 51.34749984741211 17.625Q51.98550033569336 17.625 52.480499267578125 17.746000289916992Q52.97549819946289 17.867000579833984 53.26149940490723 18.114500045776367Q53.54750061035156 18.36199951171875 53.54750061035156 18.746999740600586Q53.54750061035156 19.02199935913086 53.41550064086914 19.23099994659424Q53.28350067138672 19.440000534057617 53.096500396728516 19.58300018310547Q52.85449981689453 19.429000854492188 52.447500228881836 19.31350040435791Q52.04050064086914 19.197999954223633 51.55649948120117 19.197999954223633Q51.061500549316406 19.197999954223633 50.83049964904785 19.33549976348877Q50.5994987487793 19.472999572753906 50.5994987487793 19.68199920654297Q50.5994987487793 19.847000122070312 50.74799919128418 19.951499938964844Q50.89649963378906 20.055999755859375 51.17150115966797 20.143999099731445L51.75450134277344 20.33099937438965Q52.79949951171875 20.660999298095703 53.34950065612793 21.183499336242676Q53.89950180053711 21.70599937438965 53.89950180053711 22.586000442504883Q53.89950180053711 23.520999908447266 53.15700149536133 24.10949993133545Q52.41450119018555 24.697999954223633 50.99549865722656 24.697999954223633Q50.324501037597656 24.697999954223633 49.785499572753906 24.55500030517578Q49.246498107910156 24.41200065612793 48.927499771118164 24.12600040435791Q48.60850143432617 23.84000015258789 48.60850143432617 23.433000564575195Q48.60850143432617 23.11400032043457 48.79549980163574 22.888500213623047Q48.98249816894531 22.663000106811523 49.20249938964844 22.54199981689453Q49.510501861572266 22.784000396728516 49.95600128173828 22.960000038146973Q50.4015007019043 23.13599967956543 50.929500579833984 23.13599967956543ZM79.5094985961914 22.301042556762695Q79.26895904541016 21.94123077392578 78.98149871826172 21.491500854492188Q78.6405029296875 20.95800018310547 78.30500030517578 20.38599967956543Q77.96949768066406 19.81399917602539 77.68349838256836 19.28049945831299Q77.39749908447266 18.746999740600586 77.23249816894531 18.32900047302246Q77.37550354003906 18.131000518798828 77.62300109863281 17.9660005569458Q77.87049865722656 17.801000595092773 78.2334976196289 17.801000595092773Q78.6624984741211 17.801000595092773 78.93199920654297 17.97700023651123Q79.20149993896484 18.152999877929688 79.44349670410156 18.636999130249023L79.68550109863281 19.121000289916992Q79.80650329589844 19.363000869750977 79.9275016784668 19.61050033569336Q80.04850006103516 19.857999801635742 80.16950225830078 20.100000381469727L80.4114990234375 20.583999633789062H80.47750091552734Q80.6865005493164 20.121999740600586 80.84600067138672 19.73699951171875Q81.00550079345703 19.351999282836914 81.16500091552734 18.939499855041504Q81.32450103759766 18.527000427246094 81.53350067138672 18.010000228881836Q81.73149871826172 17.910999298095703 81.9734992980957 17.85599994659424Q82.21549987792969 17.801000595092773 82.43550109863281 17.801000595092773Q82.82050323486328 17.801000595092773 83.09000015258789 18.00450038909912Q83.3594970703125 18.20800018310547 83.3594970703125 18.614999771118164Q83.3594970703125 18.746999740600586 83.28249740600586 18.97249984741211Q83.20549774169922 19.197999954223633 82.99099731445312 19.61050033569336Q82.77649688720703 20.023000717163086 82.375 20.704999923706055Q81.9941177368164 21.351985931396484 81.3905029296875 22.325632095336914V24.48900032043457Q81.26950073242188 24.52199935913086 81.02199935913086 24.554999351501465Q80.77449798583984 24.58799934387207 80.52149963378906 24.58799934387207Q79.94950103759766 24.58799934387207 79.72949981689453 24.389999389648438Q79.5094985961914 24.191999435424805 79.5094985961914 23.69700050354004V22.301042556762695ZM58.88850021362305 17.833999633789062H60.52750015258789Q60.60449981689453 17.954999923706055 60.66499900817871 18.152999877929688Q60.72549819946289 18.35099983215332 60.72549819946289 18.582000732421875Q60.72549819946289 18.98900032043457 60.54399871826172 19.18150043487549Q60.36249923706055 19.374000549316406 60.054500579833984 19.374000549316406H58.811500549316406V24.48900032043457Q58.69049835205078 24.52199935913086 58.4375 24.554999351501465Q58.18450164794922 24.58799934387207 57.920501708984375 24.58799934387207Q57.3484992980957 24.58799934387207 57.11750030517578 24.384499549865723Q56.88650131225586 24.180999755859375 56.88650131225586 23.674999237060547V19.374000549316406H55.22549819946289Q55.14849853515625 19.253000259399414 55.08799934387207 19.05500030517578Q55.02750015258789 18.85700035095215 55.02750015258789 18.625999450683594Q55.02750015258789 18.20800018310547 55.20899963378906 18.020999908447266Q55.390499114990234 17.833999633789062 55.69850158691406 17.833999633789062H58.88850021362305ZM66.91349792480469 21.1560001373291Q66.91349792480469 20.177000045776367 66.50650024414062 19.67650032043457Q66.09950256347656 19.176000595092773 65.40650177001953 19.176000595092773Q64.7354965209961 19.176000595092773 64.322998046875 19.671000480651855Q63.910499572753906 20.166000366210938 63.910499572753906 21.1560001373291Q63.910499572753906 22.156999588012695 64.322998046875 22.651999473571777Q64.7354965209961 23.14699935913086 65.41749954223633 23.14699935913086Q66.09950256347656 23.14699935913086 66.50650024414062 22.651999473571777Q66.91349792480469 22.156999588012695 66.91349792480469 21.1560001373291ZM42.403499603271484 21.18899917602539Q42.403499603271484 20.52899932861328 42.19449996948242 20.08899974822998Q41.98550033569336 19.64900016784668 41.606000900268555 19.423500061035156Q41.22650146484375 19.197999954223633 40.70949935913086 19.197999954223633Q40.55550003051758 19.197999954223633 40.395999908447266 19.208999633789062Q40.23649978637695 19.219999313354492 40.07149887084961 19.242000579833984V23.06999969482422Q40.192501068115234 23.091999053955078 40.374000549316406 23.10849952697754Q40.55550003051758 23.125 40.69850158691406 23.125Q41.44649887084961 23.125 41.92499923706055 22.640999794006348Q42.403499603271484 22.156999588012695 42.403499603271484 21.18899917602539ZM19.39550018310547 21.783000946044922H18.493499755859375V23.125Q18.647499084472656 23.16900062561035 18.894999504089355 23.185500144958496Q19.142499923706055 23.20199966430664 19.351499557495117 23.20199966430664Q19.791500091552734 23.20199966430664 20.08300018310547 23.02050018310547Q20.374500274658203 22.839000701904297 20.374500274658203 22.45400047302246Q20.374500274658203 22.090999603271484 20.126999855041504 21.937000274658203Q19.879499435424805 21.783000946044922 19.39550018310547 21.783000946044922ZM72.49649810791016 20.881000518798828H73.04650115966797Q73.50849914550781 20.881000518798828 73.80550003051758 20.666500091552734Q74.10250091552734 20.45199966430664 74.10250091552734 20.0339994430542Q74.10250091552734 19.615999221801758 73.83300018310547 19.40149974822998Q73.5634994506836 19.187000274658203 72.98049926757812 19.187000274658203Q72.8375015258789 19.187000274658203 72.72750091552734 19.197999954223633Q72.61750030517578 19.208999633789062 72.49649810791016 19.231000900268555ZM19.296499252319336 20.44099998474121Q19.769500732421875 20.44099998474121 19.984000205993652 20.265000343322754Q20.19849967956543 20.089000701904297 20.19849967956543 19.74799919128418Q20.19849967956543 19.451000213623047 19.951000213623047 19.27500057220459Q19.703500747680664 19.099000930786133 19.208499908447266 19.099000930786133Q19.043500900268555 19.099000930786133 18.82900047302246 19.110000610351562Q18.614500045776367 19.121000289916992 18.493499755859375 19.14299964904785V20.44099998474121H19.296499252319336ZM33.46549987792969 19.451000213623047H33.39950180053711Q33.300498962402344 19.759000778198242 33.17949867248535 20.122000694274902Q33.05849838256836 20.485000610351562 32.92649841308594 20.886499404907227Q32.808067321777344 21.246728897094727 32.698516845703125 21.628999710083008H34.06736373901367Q33.96443557739258 21.229570388793945 33.86149978637695 20.858999252319336Q33.75149917602539 20.46299934387207 33.65250015258789 20.105499267578125Q33.55350112915039 19.74799919128418 33.46549987792969 19.451000213623047Z" fill="#fff8f1"/></svg>
+    <span><small>handmade · el yapımı takı</small></span>
+  </a>
+  <ul>
+    <li><a href="#urunler">Ürünler</a></li>
+    <li><a href="#ozel">Kişiye özel</a></li>
+    <li><a href="#hakkimizda">Hakkımızda</a></li>
+    <li><a href="#sss">SSS</a></li>
+    <li><a href="#iletisim">İletişim</a></li>
+  </ul>
+  <button class="btn cartbtn" id="openCart" aria-label="Sepeti aç">Sepet <i id="cnt">0</i></button>
+</div></nav>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="logomark" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" fill="#e2553b"/><path d="M43.8,27.68H51.24V72.32H43.8zM45.66,42.56H54.96V54.96H45.66zM45.04,38.22a10.54,10.54 0 1 1 21.08,0a10.54,10.54 0 1 1 -21.08,0zM44.42,59.92a12.4,12.4 0 1 1 24.8,0a12.4,12.4 0 1 1 -24.8,0zM52.852,38.22a3.348,3.348 0 1 0 6.696,0a3.348,3.348 0 1 0 -6.696,0zM53.596,59.92a3.844,3.844 0 1 0 7.688,0a3.844,3.844 0 1 0 -7.688,0z" fill="#fff8f1"/></symbol>
+  </defs>
+</svg>
+
+<header class="band hero" id="top"><div class="wrap">
+  <div>
+    <h1>Her boncukta bir hikâye, her takıda biraz sen</h1>
+    <p>Bead Story; cam, doğal taş ve ahşap boncuklarla tek tek elde dizilen kolye, bileklik, küpe ve anahtarlıklar hazırlıyor. Renginizi seçin, adınızı yazdırın, biz dizelim.</p>
+    <div class="acts">
+      <a class="btn bw" href="#urunler">Koleksiyonu gör</a>
+      <a class="btn b2" href="#ozel">Kendi tasarımını yap</a>
+    </div>
+    <ul class="facts">
+      <li><b>%100</b>elde dizilir</li>
+      <li><b>3–5 gün</b>hazırlık süresi</li>
+      <li><b>81 il</b>kargo ile gönderim</li>
+    </ul>
+  </div>
+  <div class="scene"><svg id="heroSvg" viewBox="0 0 600 540" role="img" aria-label="Renkli boncuklarla dizilmiş, aşağı sarkan büyük bir kolye"></svg></div>
+</div></header>
+
+<div class="strip"><div class="wrap">
+  <span>El yapımı, tek tek dizilir</span><span>İsim ve harf boncuğu</span><span>Hediye paketi ücretsiz</span><span>WhatsApp ile kolay sipariş</span>
+</div></div>
+
+<section class="band" id="urunler"><div class="wrap">
+  <div class="head">
+    <div><h2>Koleksiyon</h2><p style="margin:0;color:var(--mute)">Beğendiğiniz takıyı sepete ekleyin, siparişi WhatsApp'tan tamamlayalım.</p></div>
+    <div class="chips" id="chips" role="group" aria-label="Kategori filtresi"></div>
+  </div>
+  <div class="grid" id="grid"></div>
+  <p class="note">Ürünler ve fiyatlar örnektir; kendi ürünlerinizle güncelleyin.</p>
+</div></section>
+
+<section class="band steps"><div class="wrap">
+  <h2>Sipariş nasıl verilir?</h2>
+  <div class="sgrid">
+    <div class="step" style="--c:#e2553b"><div class="dot"></div><h3>Seç</h3><p>Koleksiyondan beğendiğini sepete ekle ya da kendi tasarımını oluştur.</p></div>
+    <div class="step" style="--c:#0f4c5c"><div class="dot"></div><h3>Gönder</h3><p>Sepetteki “WhatsApp ile sipariş ver” düğmesi siparişini hazır mesaj olarak bize iletir.</p></div>
+    <div class="step" style="--c:#e98fa3"><div class="dot"></div><h3>Onayla</h3><p>Renk, ölçü ve ödeme bilgisini birlikte netleştiririz; havale/EFT ya da kapıda ödeme.</p></div>
+    <div class="step" style="--c:#7cc6c0"><div class="dot"></div><h3>Teslim al</h3><p>3–5 iş gününde dizilir, hediye paketinde kargoya verilir.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="ozel"><div class="wrap cgrid">
+  <div>
+    <h2>Kendi bilekliğini tasarla</h2>
+    <p>Renklerini seç, istersen isim ya da kısa bir kelime ekle. Önizleme anında değişir; beğendiğinde tasarımı sepete ekle.</p>
+    <div class="preview"><svg id="custSvg" viewBox="0 0 520 200" role="img" aria-label="Tasarladığınız bilekliğin önizlemesi"></svg></div>
+    <p class="note" id="custInfo"></p>
+  </div>
+  <form id="custForm" novalidate>
+    <label>Model
+      <select id="cType">
+        <option value="bileklik">Bileklik (290 ₺)</option>
+        <option value="kolye">Kolye (420 ₺)</option>
+        <option value="halhal">Halhal (310 ₺)</option>
+      </select>
+    </label>
+    <div><b style="font-size:15px">Renkler (en fazla 3)</b><div class="pal" id="pal" style="margin-top:8px"></div></div>
+    <label>Harf boncuğu ile yazı (isteğe bağlı, en fazla 10 harf)
+      <input id="cText" maxlength="10" placeholder="ör. ELİF" autocomplete="off">
+    </label>
+    <label>Bilek / boyun ölçüsü
+      <select id="cSize"><option>14 cm</option><option selected>16 cm</option><option>18 cm</option><option>20 cm</option><option>45 cm</option><option>50 cm</option></select>
+    </label>
+    <label>Notunuz
+      <textarea id="cNote" rows="3" placeholder="Hediye notu, özel istek…"></textarea>
+    </label>
+    <button class="btn b1" type="submit">Tasarımı sepete ekle</button>
+  </form>
+</div></section>
+
+<section class="band about" id="hakkimizda"><div class="wrap agrid">
+  <svg id="aboutSvg" viewBox="0 0 480 360" role="img" aria-label="Atölye masasında boncuk kaseleri ve ip makarası"></svg>
+  <div>
+    <h2>Küçük bir masadan doğan atölye</h2>
+    <p>Bead Story, evdeki çalışma masasında sevdiklerime hediye olarak başlayan bir uğraş. Bugün her siparişi yine aynı özenle, tek tek seçilen boncuklarla diziyorum.</p>
+    <p>Dayanıklı misina ve paslanmaz kilitler kullanıyorum; her takı göndermeden önce kontrol edilir ve kendi kesesinde paketlenir.</p>
+    <a class="btn bw" href="#iletisim">Bana ulaşın</a>
+  </div>
+</div></section>
+
+<section class="band" id="sss"><div class="wrap fgrid">
+  <div><h2>Sık sorulanlar</h2><p style="color:var(--mute)">Aradığınızı bulamazsanız WhatsApp'tan yazmanız yeterli.</p></div>
+  <div>
+    <details open><summary>Siparişim ne zaman hazır olur?</summary><p>Stoktaki ürünler 1–2 iş gününde, kişiye özel tasarımlar 3–5 iş gününde kargoya verilir.</p></details>
+    <details><summary>Kargo ücreti ne kadar?</summary><p>Belirli bir tutarın üzerindeki siparişlerde kargo ücretsizdir; altında kargo ücreti sipariş onayında bildirilir.</p></details>
+    <details><summary>Ödemeyi nasıl yapabilirim?</summary><p>Havale/EFT veya kapıda ödeme seçenekleri var. Ödeme bilgileri sipariş onayında WhatsApp üzerinden paylaşılır.</p></details>
+    <details><summary>Ölçümü nasıl alırım?</summary><p>Bileğinizi bir kâğıt şeritle sarın, işaretleyip cetvelle ölçün ve 1–1,5 cm ekleyin.</p></details>
+    <details><summary>Takılarımı nasıl korurum?</summary><p>Suya, parfüme ve kremlere temastan kaçının; kullanmadığınızda kesesinde saklayın.</p></details>
+    <details><summary>İade veya değişim var mı?</summary><p>Hazır ürünlerde teslimden sonra 14 gün içinde değişim yapılır. Kişiye özel (isimli) ürünlerde iade yapılamaz.</p></details>
+  </div>
+</div></section>
+
+<section class="band contact" id="iletisim"><div class="wrap">
+  <h2>Bize ulaşın</h2>
+  <p>Sipariş, toptan talep ya da özel gün hediyeleri için yazın; genellikle aynı gün dönüyoruz.</p>
+  <div class="kgrid">
+    <a class="k" id="kWa" href="#" target="_blank" rel="noopener"><b>WhatsApp</b><span id="waTxt"></span></a>
+    <a class="k" id="kIg" href="#" target="_blank" rel="noopener"><b>Instagram</b><span id="igTxt"></span></a>
+    <a class="k" id="kMail" href="#"><b>E-posta</b><span id="mailTxt"></span></a>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <span>© <span id="yr"></span> Bead Story Atölye · El yapımı boncuk takılar</span>
+  <a href="#top">Başa dön ↑</a>
+</div></footer>
+
+<div class="shade" id="shade"></div>
+<aside class="drawer" id="drawer" aria-label="Sepet" aria-hidden="true">
+  <div class="dh"><h3 style="margin:0">Sepetiniz</h3><button class="x" id="closeCart" aria-label="Sepeti kapat">×</button></div>
+  <div class="items" id="items"></div>
+  <div class="df">
+    <div class="tot"><span>Toplam</span><span id="total">0 ₺</span></div>
+    <label>Ad soyad<input id="oName" autocomplete="name" placeholder="Siparişi kim veriyor?"></label>
+    <a class="btn b1" id="orderBtn" href="#" target="_blank" rel="noopener" style="justify-content:center">WhatsApp ile sipariş ver</a>
+    <small style="color:var(--mute)">Mesaj WhatsApp'ta hazır açılır; göndermek için onaylamanız gerekir.</small>
+  </div>
+</aside>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+/* ==== AYARLAR: kendi bilgilerinizi buraya yazın ==== */
+const CFG = {
+  whatsapp: "905000000000",          // başında 90 ile, boşluksuz
+  instagram: "beadstory.atolye",
+  email: "kmustafadalarslan@gmail.com"
+};
+
+const COL = {mercan:"#e2553b",safran:"#f2b632",petrol:"#0f4c5c",pembe:"#e98fa3",mint:"#7cc6c0",lila:"#a58bd1",lacivert:"#24366b",beyaz:"#f4efe6",siyah:"#2a2a2a",altin:"#d6a23a"};
+const P = [
+  {id:1,cat:"kolye",name:"Gün Batımı Kolye",d:"Mercan ve safran cam boncuk, altın rengi ara parçalar.",p:420,c:["mercan","safran","altin"],t:"Çok satan"},
+  {id:2,cat:"bileklik",name:"Deniz Kabuğu Bileklik",d:"Mint ve beyaz boncuklarla yaz esintisi.",p:240,c:["mint","beyaz","petrol"]},
+  {id:3,cat:"kupe",name:"Damla Küpe",d:"Sallantılı üç boncuk, paslanmaz kanca.",p:190,c:["pembe","beyaz","altin"],t:"Yeni"},
+  {id:4,cat:"bileklik",name:"İsimli Harf Bileklik",d:"Dilediğiniz isimle hazırlanır.",p:290,c:["lila","beyaz","pembe"],t:"Kişiye özel",txt:"ADA"},
+  {id:5,cat:"kolye",name:"Gece Mavisi Kolye",d:"Lacivert ve altın tonlarında zarif dizi.",p:460,c:["lacivert","altin","beyaz"]},
+  {id:6,cat:"anahtarlik",name:"Nazar Anahtarlık",d:"Mavi boncuk ve renkli dizi, metal halka.",p:150,c:["lacivert","beyaz","mint"]},
+  {id:7,cat:"kupe",name:"Halka Boncuk Küpe",d:"Mini boncuklarla sarılmış halka.",p:210,c:["mercan","safran","mint"]},
+  {id:8,cat:"bileklik",name:"Arkadaşlık Seti (2'li)",d:"İki eş bileklik, paylaşmak için.",p:380,c:["safran","pembe","mint"],t:"Hediye"},
+  {id:9,cat:"anahtarlik",name:"Gökkuşağı Anahtarlık",d:"Canlı renklerle çanta süsü.",p:140,c:["mercan","safran","mint","lila"]}
+];
+const CATS = [["hepsi","Hepsi"],["kolye","Kolye"],["bileklik","Bileklik"],["kupe","Küpe"],["anahtarlik","Anahtarlık"]];
+const tl = n => n.toLocaleString("tr-TR")+" ₺";
+const esc = s => String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const $ = id => document.getElementById(id);
+
+/* boncuk çizimi */
+let gid = 0;
+function bead(x,y,r,hex){
+  const g = "g"+(gid++);
+  return `<defs><radialGradient id="${g}" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset=".25" stop-color="${hex}"/><stop offset="1" stop-color="${hex}" stop-opacity="1"/></radialGradient></defs>`+
+    `<circle cx="${x}" cy="${y+r*.18}" r="${r}" fill="#000" opacity=".12"/><circle cx="${x}" cy="${y}" r="${r}" fill="url(#${g})"/><circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#000" stroke-opacity=".12"/>`;
+}
+function letter(x,y,r,ch){return `<rect x="${x-r}" y="${y-r}" width="${2*r}" height="${2*r}" rx="${r*.35}" fill="#fffdf8" stroke="#000" stroke-opacity=".15"/><text x="${x}" y="${y+r*.38}" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="${r*1.1}" fill="#1d2a30">${esc(ch)}</text>`}
+const hx = c => COL[c]||c;
+
+function drawItem(it,w=200,h=170){
+  const cs = it.c.map(hx); let s = "";
+  if(it.cat==="kolye"){
+    s += `<path d="M30 20 Q100 190 170 20" fill="none" stroke="#9aa5a9" stroke-width="1.5"/>`;
+    const n=15; for(let i=0;i<n;i++){const t=(i+1)/(n+1),x=(1-t)**2*30+2*(1-t)*t*100+t*t*170,y=(1-t)**2*20+2*(1-t)*t*190+t*t*20; s+=bead(x,y,i===7?11:7.5,cs[i%cs.length]);}
+  } else if(it.cat==="bileklik"){
+    const txt=(it.txt||"").split(""),n=18,L=txt.length,h=Math.floor(L/2);
+    for(let i=0;i<n;i++){const a=i/n*Math.PI*2+Math.PI/2,x=100+70*Math.cos(a),y=88+48*Math.sin(a),idx=(h-i+n)%n;
+      s += idx<L ? letter(x,y,9,txt[idx]) : bead(x,y,8,cs[i%cs.length]);}
+  } else if(it.cat==="kupe"){
+    for(const ox of [65,135]){s+=`<path d="M${ox} 18 q14 0 14 14 q0 10 -14 14" fill="none" stroke="#c9a24a" stroke-width="3"/><line x1="${ox}" y1="46" x2="${ox}" y2="140" stroke="#9aa5a9"/>`;
+      cs.forEach((c,i)=>s+=bead(ox,62+i*28,i===cs.length-1?14:10,c));}
+  } else {
+    s+=`<circle cx="100" cy="34" r="20" fill="none" stroke="#a7b0b4" stroke-width="5"/><line x1="100" y1="54" x2="100" y2="160" stroke="#9aa5a9"/>`;
+    for(let i=0;i<7;i++)s+=bead(100,66+i*14.5,i===3?12:8,cs[i%cs.length]);
+  }
+  return `<svg viewBox="0 0 200 170" width="${w}" height="${h}" aria-hidden="true">${s}</svg>`;
+}
+
+/* hero sahnesi */
+(function hero(){
+  const pal=["#f2b632","#0f4c5c","#fff8f1","#7cc6c0","#e98fa3","#f2b632","#24366b"];
+  let s=`<g class="sway"><path d="M40 0 Q300 560 560 0" fill="none" stroke="#fff8f1" stroke-opacity=".7" stroke-width="2"/>`;
+  const n=26;
+  for(let i=0;i<n;i++){const t=(i+.5)/n,x=(1-t)**2*40+2*(1-t)*t*300+t*t*560,y=2*(1-t)*t*560;
+    const mid=Math.abs(i-(n-1)/2)<1; s+=bead(x,y,mid?34:15+8*Math.sin(t*Math.PI),pal[i%pal.length]);}
+  s+=`<line x1="300" y1="300" x2="300" y2="400" stroke="#fff8f1" stroke-opacity=".7" stroke-width="2"/>`;
+  [["#fff8f1",330,16],["#0f4c5c",368,22],["#f2b632",420,30]].forEach(([c,y,r])=>s+=bead(300,y,r,c));
+  s+=`</g>`;
+  for(let i=0;i<14;i++){const x=40+i*40+(i%3)*9,y=500+(i%4)*9; s+=bead(x,y,6+(i%3)*2,pal[(i+2)%pal.length]);}
+  $("heroSvg").innerHTML=s;
+})();
+
+/* hakkımızda sahnesi */
+(function about(){
+  let s=`<rect x="0" y="250" width="480" height="110" rx="14" fill="#0b3a47"/><rect x="0" y="250" width="480" height="8" fill="#fff" opacity=".08"/>`;
+  [[110,240,"#e2553b"],[240,230,"#f2b632"],[370,240,"#e98fa3"]].forEach(([cx,cy,c],k)=>{
+    s+=`<ellipse cx="${cx}" cy="${cy+18}" rx="68" ry="14" fill="#000" opacity=".25"/><path d="M${cx-66} ${cy-20} Q${cx} ${cy+50} ${cx+66} ${cy-20} Z" fill="#fff8f1"/><ellipse cx="${cx}" cy="${cy-20}" rx="66" ry="14" fill="#efe2d4"/>`;
+    for(let i=0;i<9;i++)s+=bead(cx-44+i*11,cy-22+(i%2)*6,7,i%3?c:"#7cc6c0");
+  });
+  s+=`<rect x="200" y="70" width="80" height="90" rx="10" fill="#f2b632"/><rect x="190" y="60" width="100" height="16" rx="6" fill="#fff8f1"/><rect x="190" y="154" width="100" height="16" rx="6" fill="#fff8f1"/>`;
+  for(let i=0;i<6;i++)s+=`<line x1="200" y1="${84+i*12}" x2="280" y2="${84+i*12}" stroke="#c98d17" stroke-width="2"/>`;
+  s+=`<path d="M280 120 C340 120 330 200 420 180" fill="none" stroke="#fff8f1" stroke-width="2"/>`;
+  [["#e2553b",320,140],["#7cc6c0",345,168],["#f2b632",375,182],["#e98fa3",405,181]].forEach(([c,x,y])=>s+=bead(x,y,8,c));
+  $("aboutSvg").innerHTML=s;
+})();
+
+/* ürünler */
+let cat="hepsi";
+function renderChips(){$("chips").innerHTML=CATS.map(([k,l])=>`<button class="chip" data-k="${k}" aria-pressed="${k===cat}">${l}</button>`).join("")}
+function renderGrid(){
+  $("grid").innerHTML=P.filter(p=>cat==="hepsi"||p.cat===cat).map(p=>`<article class="card">
+    <div class="pic" style="background:${hx(p.c[0])}22">${drawItem(p)}</div>
+    <div class="bd">${p.t?`<span class="tag">${esc(p.t)}</span>`:""}<h3>${esc(p.name)}</h3><p>${esc(p.d)}</p>
+    <div class="row"><span class="price">${tl(p.p)}</span><button class="add" data-id="${p.id}">Sepete ekle</button></div></div></article>`).join("");
+}
+$("chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;cat=b.dataset.k;renderChips();renderGrid()});
+$("grid").addEventListener("click",e=>{const b=e.target.closest(".add");if(!b)return;const p=P.find(x=>x.id==b.dataset.id);addCart({key:"p"+p.id,name:p.name,price:p.p,cat:p.cat,c:p.c,txt:p.txt||""})});
+
+/* sepet */
+let cart=[];
+try{cart=JSON.parse(localStorage.getItem("beadstory-cart")||"[]")}catch(e){cart=[]}
+const save=()=>{try{localStorage.setItem("beadstory-cart",JSON.stringify(cart))}catch(e){}};
+function addCart(it){const f=cart.find(x=>x.key===it.key);f?f.q++:cart.push({...it,q:1});save();renderCart();toast(it.name+" sepete eklendi")}
+function renderCart(){
+  $("cnt").textContent=cart.reduce((a,b)=>a+b.q,0);
+  $("total").textContent=tl(cart.reduce((a,b)=>a+b.q*b.price,0));
+  $("items").innerHTML=cart.length?cart.map((it,i)=>`<div class="it">${drawItem(it,56,56)}<div><b>${esc(it.name)}</b><small>${esc(it.extra||"")}</small><small>${tl(it.price)}</small></div>
+    <div class="qty"><button data-i="${i}" data-d="-1" aria-label="Azalt">−</button><span>${it.q}</span><button data-i="${i}" data-d="1" aria-label="Arttır">+</button></div></div>`).join(""):`<p class="empty">Sepetiniz boş. Koleksiyondan bir takı ekleyin.</p>`;
+  updateOrder();
+}
+$("items").addEventListener("click",e=>{const b=e.target.closest("button[data-i]");if(!b)return;const it=cart[b.dataset.i];it.q+=+b.dataset.d;if(it.q<1)cart.splice(b.dataset.i,1);save();renderCart()});
+function updateOrder(){
+  const lines=cart.map(it=>`• ${it.name} x${it.q} – ${tl(it.price*it.q)}${it.extra?" ("+it.extra+")":""}`);
+  const msg=`Merhaba Bead Story! Sipariş vermek istiyorum:\n${lines.join("\n")}\nToplam: ${$("total").textContent}${$("oName").value?"\nAd: "+$("oName").value:""}`;
+  $("orderBtn").href=`https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent(cart.length?msg:"Merhaba Bead Story! Bilgi almak istiyorum.")}`;
+}
+$("oName").addEventListener("input",updateOrder);
+const dr=$("drawer"),sh=$("shade");
+const openC=o=>{dr.classList.toggle("open",o);sh.classList.toggle("open",o);dr.setAttribute("aria-hidden",!o);if(o)$("closeCart").focus()};
+$("openCart").onclick=()=>openC(true);$("closeCart").onclick=()=>openC(false);sh.onclick=()=>openC(false);
+document.addEventListener("keydown",e=>{if(e.key==="Escape")openC(false)});
+let tt;function toast(t){const el=$("toast");el.textContent=t;el.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>el.classList.remove("on"),1800)}
+
+/* kişiye özel */
+const PRICE={bileklik:290,kolye:420,halhal:310};
+const NAMES={bileklik:"Bileklik",kolye:"Kolye",halhal:"Halhal"};
+let chosen=["mercan","safran","mint"];
+$("pal").innerHTML=Object.keys(COL).map(k=>`<label title="${k}"><input type="checkbox" value="${k}" ${chosen.includes(k)?"checked":""} aria-label="${k}"><span style="--c:${COL[k]}"></span></label>`).join("");
+$("pal").addEventListener("change",e=>{const v=e.target.value;if(e.target.checked){chosen.push(v);if(chosen.length>3){const r=chosen.shift();$("pal").querySelector(`input[value="${r}"]`).checked=false}}else{chosen=chosen.filter(x=>x!==v)}drawCustom()});
+function drawCustom(){
+  const cs=(chosen.length?chosen:["beyaz"]).map(hx),txt=$("cText").value.toLocaleUpperCase("tr-TR").replace(/\s/g,"").slice(0,10).split("");
+  let s=`<path d="M10 100 Q260 200 510 100" fill="none" stroke="#9aa5a9" stroke-width="1.5"/>`;const n=26,start=Math.floor((n-txt.length)/2);
+  for(let i=0;i<n;i++){const t=(i+.5)/n,x=10+500*t,y=100+200*(1-t)*t;
+    s+=(i>=start&&i<start+txt.length)?letter(x,y,10,txt[i-start]):bead(x,y,9,cs[i%cs.length]);}
+  $("custSvg").innerHTML=s;
+  const ty=$("cType").value;$("custInfo").textContent=`${NAMES[ty]} · ${$("cSize").value} · ${chosen.join(", ")||"renk seçilmedi"} · ${tl(PRICE[ty])}`;
+}
+["cText","cType","cSize"].forEach(id=>$(id).addEventListener("input",drawCustom));
+$("custForm").addEventListener("submit",e=>{e.preventDefault();
+  if(!chosen.length){toast("En az bir renk seçin");return}
+  const ty=$("cType").value,txt=$("cText").value.trim(),note=$("cNote").value.trim();
+  const extra=[$("cSize").value,chosen.join("/"),txt&&("yazı: "+txt),note&&("not: "+note)].filter(Boolean).join(", ");
+  addCart({key:"c"+Date.now(),name:"Özel "+NAMES[ty],price:PRICE[ty],cat:ty==="kolye"?"kolye":"bileklik",c:chosen.slice(),txt:txt.toLocaleUpperCase("tr-TR").slice(0,6),extra});
+  openC(true);
+});
+
+/* iletişim */
+$("kWa").href=`https://wa.me/${CFG.whatsapp}`;$("waTxt").textContent="+"+CFG.whatsapp;
+$("kIg").href=`https://instagram.com/${CFG.instagram}`;$("igTxt").textContent="@"+CFG.instagram;
+$("kMail").href=`mailto:${CFG.email}`;$("mailTxt").textContent=CFG.email;
+$("yr").textContent=new Date().getFullYear();
+
+renderChips();renderGrid();renderCart();drawCustom();
+}
+</script>
+</body>
+</html>
