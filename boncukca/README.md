@@ -1,0 +1,13 @@
+# Boncukça Atölye – web sitesi
+
+Tek dosyalık statik site (`index.html`), ücretsiz barındırılabilir.
+
+## Kendi bilgilerinizi girin
+`index.html` içinde `CFG` bölümünü düzenleyin: WhatsApp numarası (905xxxxxxxxx), Instagram kullanıcı adı, e-posta.
+Ürünler `P` listesinde; ad, açıklama, fiyat ve renkleri değiştirin.
+
+## Ücretsiz yayınlama
+- **Netlify Drop:** https://app.netlify.com/drop adresine `boncukca` klasörünü sürükleyin.
+- **GitHub Pages:** dosyaları ayrı bir repoya koyup Settings → Pages → Deploy from branch.
+
+`logo.svg` logonun ayrı dosyasıdır (Instagram profil, kartvizit vb. için).
